@@ -6,18 +6,18 @@
 #include "Components/SphereComponent.h"
 #include "InteractionComponent.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInteractStart, AActor*, InteractingActor);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnInteractEnd);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnOldInteractStart, AActor*, InteractingActor);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnOldInteractEnd);
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHighlight);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeHighlight);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnOldHighlight);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnOldDeHighlight);
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnUnlock);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnLock);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnOldUnlock);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnOldLock);
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnReceiveInteract, AActor*, InteractingActor);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnReceiveJump, AActor*, InteractingActor);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnReceiveMoveInput, AActor*, InteractingActor, FVector2D, MoveInput);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnOldReceiveInteract, AActor*, InteractingActor);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnOldReceiveJump, AActor*, InteractingActor);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnOldReceiveMoveInput, AActor*, InteractingActor, FVector2D, MoveInput);
 
 /**
  * 
@@ -42,23 +42,23 @@ public:
 
 	//Dispatchers for Interaction and Lock events
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnInteractStart OnInteractStart;
+	FOnOldInteractStart OnInteractStart;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnInteractEnd OnInteractEnd;
+	FOnOldInteractEnd OnInteractEnd;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnHighlight OnHighlight;
+	FOnOldHighlight OnHighlight;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnDeHighlight OnDeHighlight;
+	FOnOldDeHighlight OnDeHighlight;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnUnlock OnUnlock;
+	FOnOldUnlock OnUnlock;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnLock OnLock;
+	FOnOldLock OnLock;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnReceiveInteract OnReceiveInteract;
+	FOnOldReceiveInteract OnReceiveInteract;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnReceiveJump OnReceiveJump;
+	FOnOldReceiveJump OnReceiveJump;
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
-	FOnReceiveMoveInput OnReceiveMoveInput;
+	FOnOldReceiveMoveInput OnReceiveMoveInput;
 
 	//Blueprint callable functions that call delegates
 	UFUNCTION(BlueprintCallable, Category = "Interaction")
