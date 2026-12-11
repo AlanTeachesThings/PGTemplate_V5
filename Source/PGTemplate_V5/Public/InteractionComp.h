@@ -79,7 +79,7 @@ public:
 	FVector BoxExtent = FVector(50.0f, 50.0f, 50.0f);
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Collision")
-	FName CollisionProfileName = UCollisionProfile::BlockAllDynamic_ProfileName;
+	FName CollisionProfileName = UCollisionProfile::OverlapAll_ProfileName;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Collision")
 	bool bGenerateOverlapEvents = true;
