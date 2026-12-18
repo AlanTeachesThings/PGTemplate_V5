@@ -1,0 +1,14 @@
+{
+  "projectFileVersion": 3,
+  "sourceFiles": [
+    "**/*.yarn"
+  ],
+  "baseLanguage": "en",
+  "projectName": "Platform Game Template",
+  "editorOptions": {
+    "yarnScriptEditor": {
+      "startNode": "Dialogue"
+    }
+  },
+  "definitions": "PGTemplate.ysls.json"
+}
